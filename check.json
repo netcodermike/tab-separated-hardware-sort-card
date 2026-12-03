@@ -1,0 +1,10 @@
+{
+  "command": [
+    "{bash}",
+    "app.sh"
+  ],
+  "sample": "sample.tsv",
+  "invalid": "invalid.tsv",
+  "expected": "part\ttype\tfinish\tdiameter_mm\tlength_mm\trecords\tstatus\nB-42\thex bolt\tzinc\t6.000\t20.000\t2\tconflicting-part\nB-42\thex bolt\tzinc\t6.000\t22.000\t1\tconflicting-part\nB-72\twasher\tnylon\t5.000\t1.000\t2\tmerged-repeat\nS-01\tsocket screw\tblack oxide\t3.000\t14.500\t1\tunique\n",
+  "arguments": []
+}
