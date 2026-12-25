@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
+filter=0
+if [[ $# -eq 2 && $1 == --conflicts ]]; then
+  filter=1
+  shift
+fi
 if [[ $# -ne 1 || ! -f $1 || ! -r $1 ]]; then
   printf '%s\n' 'Usage: bash app.sh readable-parts.tsv' >&2
   exit 2
 fi
 
-LC_ALL=C awk -F '\t' '
+LC_ALL=C awk -v filter="$filter" -F '\t' '
   function reject(message) {
     printf "Row %d: %s\n", NR, message > "/dev/stderr"
     invalid = 1
@@ -51,6 +56,7 @@ LC_ALL=C awk -F '\t' '
       key = order[i]
       id = ids[key]
       status = variants[id] > 1 ? "conflicting-part" : copies[key] > 1 ? "merged-repeat" : "unique"
+      if (filter && variants[id] < 2) continue
       printf "%s\t%s\t%d\t%s\n", id, details[key], copies[key], status
     }
   }

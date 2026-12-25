@@ -42,3 +42,7 @@ if __name__ == "__main__":
     invalid = run(schema["invalid"])
     assert invalid.returncode == 2 and invalid.stderr, invalid.stdout
     print("Sample and invalid input checks passed.")
+
+filtered = subprocess.run([*command(), "--conflicts", "sample.tsv"], cwd=root, capture_output=True, text=True, check=True)
+assert len(filtered.stdout.splitlines()) == 3
+assert filtered.stdout.splitlines()[1:] == [line for line in schema["expected"].splitlines()[1:] if line.endswith('conflicting-part')]
